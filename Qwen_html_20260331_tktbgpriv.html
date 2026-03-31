@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curs BL 2026 | Prof. Verlan Veronica</title>
+    <meta name="author" content="Verlan Veronica">
+    <meta name="description" content="Curs BL augmentat cu Inteligență Artificială - Republica Moldova">
+    <style>
+        :root {
+            --primary: #4f46e5;        /* Indigo profesional */
+            --secondary: #7c3aed;      /* Violet academic */
+            --accent: #06b6d4;         /* Cyan tehnologic */
+            --dark: #0f172a;           /* Fundal principal */
+            --surface: #1e293b;        /* Carduri */
+            --light: #f8fafc;          /* Text principal */
+            --muted: #94a3b8;          /* Text secundar */
+            --success: #10b981;        /* Accent pozitiv */
+            --moldova-blue: #0047AB;   /* Albastru drapel MD */
+            --moldova-red: #CE1126;    /* Roșu drapel MD */
+            --glass: rgba(30, 41, 59, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* === ANIMAȚII === */
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(0.98); }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate { animation: slideUp 0.6s ease-out forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        /* === HEADER & HERO === */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #312e81, #0f172a);
+            background-size: 400% 400%;
+            animation: gradient 20s ease infinite;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .prof-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--moldova-blue), var(--moldova-red));
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            animation: pulse 3s infinite;
+            box-shadow: 0 4px 20px rgba(0, 71, 171, 0.4);
+        }
+
+        .prof-badge::before {
+            content: '🇲🇩';
+            font-size: 1.1rem;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            background: linear-gradient(135deg, var(--light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .prof-name {
+            font-size: 1.4rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .prof-name span {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            max-width: 650px;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(79, 70, 229, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: var(--dark);
+        }
+
+        /* === SECTIONS === */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* === CARDS GRID === */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 16px;
+            backdrop-filter: blur(12px);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .card h3 {
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+            font-size: 1.3rem;
+        }
+
+        /* === TOOLS BADGES === */
+        .tools-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .tool-tag {
+            background: rgba(79, 70, 229, 0.15);
+            border: 1px solid var(--primary);
+            padding: 0.5rem 1.25rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .tool-tag:hover {
+            background: var(--primary);
+            transform: scale(1.05);
+        }
+
+        /* === TIMELINE === */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 1rem 2.5rem;
+        }
+
+        .timeline-item:nth-child(odd) { left: 0; text-align: right; }
+        .timeline-item:nth-child(even) { left: 50%; text-align: left; }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: var(--dark);
+            border: 3px solid var(--accent);
+            border-radius: 50%;
+            top: 28px;
+            z-index: 2;
+        }
+
+        .timeline-item:nth-child(odd)::after { right: -9px; }
+        .timeline-item:nth-child(even)::after { left: -9px; }
+
+        .module-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+            transition: border-color 0.3s;
+        }
+
+        .module-card:hover { border-left-color: var(--accent); }
+
+        .module-card h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        /* === CHATBOT === */
+        .chat-widget {
+            max-width: 650px;
+            margin: 0 auto;
+            background: var(--surface);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .chat-info h4 { font-size: 1rem; }
+        .chat-info p { font-size: 0.8rem; opacity: 0.9; }
+
+        .chat-body {
+            height: 320px;
+            padding: 1.25rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: #0f172a;
+        }
+
+        .msg {
+            max-width: 85%;
+            padding: 0.85rem 1.25rem;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            animation: slideUp 0.3s ease;
+        }
+
+        .msg.bot {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .msg.user {
+            background: #334155;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-input {
+            padding: 1rem;
+            display: flex;
+            gap: 0.75rem;
+            background: #1e293b;
+            border-top: 1px solid #334155;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.85rem 1.25rem;
+            border-radius: 25px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: white;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .chat-input input:focus { border-color: var(--accent); }
+
+        .chat-input button {
+            padding: 0.85rem 1.75rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .chat-input button:hover { background: var(--secondary); }
+
+        /* === FOOTER === */
+        footer {
+            background: linear-gradient(to bottom, var(--dark), #020617);
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            border-top: 1px solid #1e293b;
+        }
+
+        .prof-signature {
+            font-style: italic;
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin: 1rem 0;
+            font-family: 'Georgia', serif;
+        }
+
+        .footer-meta {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #1e293b;
+        }
+
+        .footer-meta strong { color: var(--light); }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .timeline::before { left: 20px; }
+            .timeline-item { width: 100%; padding-left: 50px; padding-right: 20px; }
+            .timeline-item:nth-child(even) { left: 0; text-align: left; }
+            .timeline-item::after { left: 12px !important; }
+            .timeline-item:nth-child(odd) { text-align: left; }
+            
+            .cta-group { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 300px; text-align: center; }
+        }
+
+        /* === SCROLLBAR === */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { 
+            background: var(--primary); 
+            border-radius: 4px; 
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header>
+        <div class="prof-badge animate">Profesor Grad Didactic II • Republica Moldova</div>
+        
+        <h1 class="animate delay-1">Cursul BL</h1>
+        <p class="prof-name animate delay-2">Susținut de <span>Prof. Verlan Veronica</span></p>
+        
+        <p class="subtitle animate delay-3">
+            O experiență educațională inovatoare, potencată de Inteligența Artificială.<br>
+            Pregătim viitorul învățământului din Moldova, un student la un moment dat.
+        </p>
+        
+        <div class="cta-group animate delay-4">
+            <a href="#curriculum" class="btn btn-primary">📚 Vezi Programa</a>
+            <a href="#contact" class="btn btn-outline">✉️ Contact</a>
+        </div>
+    </header>
+
+    <!-- DESPRE CURS -->
+    <section id="about">
+        <h2 class="section-title animate">De ce acest curs?</h2>
+        <div class="grid">
+            <div class="card animate">
+                <span class="card-icon">🎓</span>
+                <h3>Excelență Academică</h3>
+                <p>Conținut riguros, aliniat la standardele educaționale din Republica Moldova și Europa, îmbinat cu cele mai noi descoperiri în domeniul AI.</p>
+            </div>
+            <div class="card animate delay-1">
+                <span class="card-icon">🤖</span>
+                <h3>AI ca Partener Educațional</h3>
+                <p>Studenții învață să folosească instrumente AI etic și eficient, dezvoltând gândire critică și competențe digitale esențiale pentru piața muncii.</p>
+            </div>
+            <div class="card animate delay-2">
+                <span class="card-icon">🌍</span>
+                <h3>Context Local, Viziune Globală</h3>
+                <p>Studii de caz relevante pentru spațiul moldovenesc, conectate la tendințe și bune practici internaționale.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTRUMENTE AI -->
+    <section id="tools" style="background: rgba(30, 41, 59, 0.3);">
+        <h2 class="section-title animate">Instrumente AI Integrate</h2>
+        <p style="text-align: center; color: var(--muted); margin-bottom: 2rem; max-width: 700px; margin-left: auto; margin-right: auto;" class="animate">
+            Toate instrumentele sunt alese pentru a sprijini procesul de învățare, nu pentru a înlocui efortul intelectual.
+        </p>
+        
+        <div class="tools-wrapper animate">
+            <span class="tool-tag">🧠 ChatGPT / Claude</span>
+            <span class="tool-tag">🎨 Canva Magic Studio</span>
+            <span class="tool-tag">📝 Notion AI</span>
+            <span class="tool-tag">🗣️ Speech-to-Text AI</span>
+            <span class="tool-tag">📊 Data Analysis Tools</span>
+            <span class="tool-tag">🔍 Research Assistants</span>
+            <span class="tool-tag">🎥 Video Synthesis</span>
+            <span class="tool-tag">🛡️ AI Ethics Frameworks</span>
+        </div>
+    </section>
+
+    <!-- CURRICULUM -->
+    <section id="curriculum">
+        <h2 class="section-title animate">Structura Modulară</h2>
+        <div class="timeline">
+            <div class="timeline-item animate">
+                <div class="module-card">
+                    <h4>📌 Modul 1: Fundamente & Etică AI</h4>
+                    <p>Principiile de bază ale cursului BL + introducere în utilizarea responsabilă a inteligenței artificiale în educație.</p>
+                </div>
+            </div>
+            <div class="timeline-item animate delay-1">
+                <div class="module-card">
+                    <h4>🔍 Modul 2: Research Asistat de AI</h4>
+                    <p>Tehnici de căutare, sinteză și validare a informației folosind instrumente AI. Combaterea dezinformării.</p>
+                </div>
+            </div>
+            <div class="timeline-item animate delay-2">
+                <div class="module-card">
+                    <h4>💡 Modul 3: Creativitate & Rezolvare de Probleme</h4>
+                    <p>Brainstorming cu AI, generarea de soluții inovatoare pentru provocări reale din contextul local.</p>
+                </div>
+            </div>
+            <div class="timeline-item animate delay-3">
+                <div class="module-card">
+                    <h4>🏁 Modul 4: Proiect Final & Portofoliu</h4>
+                    <p>Aplicarea cunoștințelor într-un proiect practic. Crearea unui portofoliu digital care să ateste competențele dobândite.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EVALUARE -->
+    <section id="evaluation" style="background: rgba(30, 41, 59, 0.3);">
+        <h2 class="section-title animate">Evaluare & Feedback</h2>
+        <div class="grid">
+            <div class="card animate">
+                <span class="card-icon">⚡</span>
+                <h3>Feedback Instant</h3>
+                <p>Instrumente AI oferă feedback preliminar pe tascuri, permițând studenților să își îmbunătățească lucrările înainte de evaluarea finală.</p>
+            </div>
+            <div class="card animate delay-1">
+                <span class="card-icon">📈</span>
+                <h3>Evaluare Formativă</h3>
+                <p>Accent pe progres continuu, nu doar pe examenul final. Portofolii digitale, auto-evaluare și peer-review asistate.</p>
+            </div>
+            <div class="card animate delay-2">
+                <span class="card-icon">🔐</span>
+                <h3>Integritate Academică</h3>
+                <p>Discuții deschise despre etica AI, citarea corectă a surselor generate și dezvoltarea unei atitudini responsabile față de tehnologie.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHATBOT DEMO -->
+    <section id="demo">
+        <h2 class="section-title animate">💬 Asistent Virtual al Cursului</h2>
+        <p style="text-align: center; color: var(--muted); margin-bottom: 2rem;" class="animate">
+            Testați interacțiunea cu tutorul AI – disponibil 24/7 pentru studenții cursului.
+        </p>
+        
+        <div class="chat-widget animate">
+            <div class="chat-header">
+                <div class="avatar">VV</div>
+                <div class="chat-info">
+                    <h4>Asistent Prof. Verlan</h4>
+                    <p>Online • Răspunde în română</p>
+                </div>
+            </div>
+            <div class="chat-body" id="chatBody">
+                <div class="msg bot">
+                    👋 Bună ziua! Sunt asistentul virtual al cursului <strong>BL</strong> susținut de <em>Prof. Verlan Veronica</em>.<br><br>
+                    Te pot ajuta cu:
+                    <ul style="margin: 10px 0 0 20px; padding: 0;">
+                        <li>📋 Detalii despre module și teme</li>
+                        <li>🗓️ Calendarul cursului și termene limită</li>
+                        <li>🛠️ Ghid pentru instrumentele AI utilizate</li>
+                        <li>❓ Clarificări conceptuale din materia BL</li>
+                    </ul>
+                    <br>Cu ce te pot ajuta astăzi?
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="userInput" placeholder="Scrie întrebarea ta..." autocomplete="off">
+                <button onclick="sendMessage()">Trimite</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section id="cta" style="text-align: center;">
+        <div style="background: linear-gradient(135deg, rgba(79,70,229,0.2), rgba(6,182,212,0.2)); padding: 3rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);" class="animate">
+            <h2 style="margin-bottom: 1rem;">Pregătit să înveți cu AI?</h2>
+            <p style="color: var(--muted); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Înscrierile pentru noua cohortă sunt deschise. Locurile sunt limitate pentru a asigura o experiență personalizată fiecărui student.
+            </p>
+            <a href="#contact" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2.5rem;">
+                Solicită Informații de Înscriere →
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <h3>Curs BL • Augmented by AI</h3>
+        <p class="prof-signature">Prof. Verlan Veronica</p>
+        <p style="color: var(--muted); max-width: 500px; margin: 0 auto 1.5rem;">
+            Grad Didactic II • Republica Moldova<br>
+            <em>"Educația este cea mai puternică armă pe care o poți folosi pentru a schimba lumea."</em>
+        </p>
+        
+        <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin: 2rem 0;">
+            <a href="#" style="color: var(--accent); text-decoration: none;">📧 Email Instituțional</a>
+            <a href="#" style="color: var(--accent); text-decoration: none;">🔗 LinkedIn Academic</a>
+            <a href="#" style="color: var(--accent); text-decoration: none;">📚 Resurse Curs</a>
+        </div>
+        
+        <div class="footer-meta">
+            <p>© <strong>2026</strong> Prof. Verlan Veronica • Toate drepturile rezervate.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">
+                Platformă educațională dezvoltată în <strong>Republica Moldova</strong> 🇲🇩<br>
+                <small>Conform cadrului normativ al Ministerului Educației și Cercetării</small>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // === SCROLL ANIMATIONS ===
+        const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -30px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                    entry.target.style.opacity = '1';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+
+        // === CHATBOT LOGIC ===
+        const responses = {
+            'programa': '📚 Programa cursului BL include 4 module: 1) Fundamente & Etică AI, 2) Research Asistat, 3) Creativitate & Problem Solving, 4) Proiect Final. Fiecare modul are resurse video, exerciții practice și sesiuni de feedback.',
+            'modul': '📚 Programa cursului BL include 4 module: 1) Fundamente & Etică AI, 2) Research Asistat, 3) Creativitate & Problem Solving, 4) Proiect Final. Fiecare modul are resurse video, exerciții practice și sesiuni de feedback.',
+            'durata': '⏱️ Cursul se desfășoară pe parcursul a 10 săptămâni: 8 săptămâni de conținut modular + 2 săptămâni pentru proiectul final și prezentări. Sesiunile live sunt online, marțea și joia, ora 18:00 (EET).',
+            'timp': '⏱️ Cursul se desfășoară pe parcursul a 10 săptămâni: 8 săptămâni de conținut modular + 2 săptămâni pentru proiectul final și prezentări. Sesiunile live sunt online, marțea și joia, ora 18:00 (EET).',
+            'inscriere': '✅ Procesul de înscriere: 1) Completează formularul de aplicație online, 2) Încarcă o scurtă scrisoare de motivație, 3) Participă la un interviu scurt de orientare. Următoarea cohortă începe în luna Martie 2026.',
+            'start': '✅ Procesul de înscriere: 1) Completează formularul de aplicație online, 2) Încarcă o scurtă scrisoare de motivație, 3) Participă la un interviu scurt de orientare. Următoarea cohortă începe în luna Martie 2026.',
+            'pret': '💰 Taxa de participare este de 350 EUR (early bird până pe 15 Ianuarie) sau 450 EUR (regular). Studenții din Republica Moldova beneficiază de o reducere de 20%. Taxa include acces la toate instrumentele AI premium și certificare.',
+            'cost': '💰 Taxa de participare este de 350 EUR (early bird până pe 15 Ianuarie) sau 450 EUR (regular). Studenții din Republica Moldova beneficiază de o reducere de 20%. Taxa include acces la toate instrumentele AI premium și certificare.',
+            'certificat': '🎓 La finalizare, primești: 1) Certificat de absolvire semnat digital de Prof. Verlan Veronica, 2) Badge digital pentru LinkedIn, 3) Acces în rețeaua de alumni, 4) Portofoliu de proiecte gata de prezentat.',
+            'ai': '🤖 În acest curs, AI-ul este un partener de învățare. Vei învăța să: • Formulezi prompt-uri eficiente pentru context academic • Verifici și validezi output-urile AI • Dezvolți gândire critică în era digitală • Aplici etic tehnologia în domeniul tău.',
+            'verlan': '👩‍🏫 Prof. Verlan Veronica este cadru didactic cu Grad Didactic II în Republica Moldova, specializată în integrarea tehnologiilor emergente în procesul educațional. Pasionată de inovație pedagogică și dezvoltarea competențelor digitale ale studenților.',
+            'default': '🔍 Întrebare excelentă! Acest subiect este abordat în detaliu în <strong>Modulul 2</strong>, unde vom explora utilizarea instrumentelor AI pentru research academic. Între timp, poți întreba despre: <em>programa, durata, înscriere, preț, certificat</em> sau <em>Prof. Verlan</em>.'
+        };
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const chatBody = document.getElementById('chatBody');
+            const text = input.value.trim().toLowerCase();
+            const originalText = input.value.trim();
+
+            if (originalText) {
+                // User message
+                const userMsg = document.createElement('div');
+                userMsg.className = 'msg user';
+                userMsg.textContent = originalText;
+                chatBody.appendChild(userMsg);
+
+                input.value = '';
+                chatBody.scrollTop = chatBody.scrollHeight;
+
+                // Thinking indicator
+                const thinking = document.createElement('div');
+                thinking.className = 'msg bot';
+                thinking.style.opacity = '0.7';
+                thinking.innerHTML = '<em>⚡ Analizez întrebarea...</em>';
+                chatBody.appendChild(thinking);
+                chatBody.scrollTop = chatBody.scrollHeight;
+
+                // Response after delay
+                setTimeout(() => {
+                    chatBody.removeChild(thinking);
+                    
+                    const botMsg = document.createElement('div');
+                    botMsg.className = 'msg bot';
+                    
+                    // Find best match
+                    let response = responses['default'];
+                    for (const [key, value] of Object.entries(responses)) {
+                        if (key !== 'default' && text.includes(key)) {
+                            response = value;
+                            break;
+                        }
+                    }
+                    
+                    botMsg.innerHTML = response;
+                    chatBody.appendChild(botMsg);
+                    chatBody.scrollTop = chatBody.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        // Enter key support
+        document.getElementById('userInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // Console welcome
+        console.log('🎓 Curs BL 2026 | Prof. Verlan Veronica | Încărcat cu succes');
+    </script>
+</body>
+</html>
